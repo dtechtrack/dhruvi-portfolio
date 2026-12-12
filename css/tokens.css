@@ -1,0 +1,68 @@
+/* ==========================================================================
+   DHRUVI TOPIYA · PORTFOLIO DESIGN TOKENS
+   Tokens first. Change a value here and every page and preview restyles.
+   Source of truth for design-system.html. Update both together.
+   ========================================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap");
+
+:root{
+  color-scheme:light;
+
+  /* Neutrals */
+  --paper:#FAFAF7;      /* page background */
+  --surface:#FFFFFF;    /* cards, pills, menus */
+  --sunken:#F3F3EF;     /* meta columns, spec blocks */
+  --line:#E7E7E2;       /* dividers, ruler ticks, card borders */
+  --line-strong:#D4D4CE;/* circle strokes, crosshairs */
+  --ink:#1E2330;        /* headings, body, dark nav pill  15.0:1 */
+  --ink-2:#5A6072;      /* secondary text, mono intro      6.0:1 */
+  --ink-3:#878D9A;      /* grey hero line, large only      3.2:1 */
+
+  /* Accent (Coral, recommended option 1) */
+  --accent:#E5533D;     /* fills, dots, cursor           3.6:1 large only */
+  --accent-text:#C2412D;/* links, small labels           4.9:1 */
+
+  /* Project hues (large text and graphics) and tints (backgrounds) */
+  --hue-coral:#E5533D;  --tint-coral:#FCEBE6;  /* client work */
+  --hue-teal:#0B8A7B;   --tint-teal:#E3F4EF;   /* product case studies */
+  --hue-blue:#3E63DD;   --tint-blue:#E7EEFC;   /* research, patent, award */
+  --hue-violet:#8E4EC6; --tint-violet:#EFE9FA; /* visuals gallery */
+  --tint-butter:#FBF3DC;                        /* hobby cards, stickers */
+  --hue-butter:#E2B23C;                         /* AI and build tools marker */
+  --dusk:#3E3A5C;                               /* footer base bar under the dusk scene */
+  --ok:#2FA36B;                                 /* available status dot */
+
+  /* Type */
+  --font-sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --fs-display:clamp(48px,7vw,96px);
+  --fs-h1:clamp(36px,5vw,64px);
+  --fs-h2:clamp(28px,3.4vw,40px);
+  --fs-h3:clamp(20px,2vw,24px);
+  --fs-lead:clamp(17px,1.4vw,19px);
+  --fs-body:16px;
+  --fs-mono:14px;
+  --fs-label:12px;
+  --fs-stat:clamp(44px,5.4vw,72px);
+
+  /* Space (8px scale) */
+  --s1:8px; --s2:16px; --s3:24px; --s4:32px; --s5:40px; --s6:48px; --s8:64px; --s10:80px; --s12:96px; --s15:120px;
+  --container:1200px; --gutter:clamp(20px,4vw,48px); --nav-h:76px;
+
+  /* Radius */
+  --r-xs:6px; --r-sm:10px; --r-md:16px; --r-lg:20px; --r-xl:28px; --r-pill:999px;
+
+  /* Elevation */
+  --sh-1:0 1px 2px rgba(30,35,48,.06),0 0 0 1px rgba(30,35,48,.05);
+  --sh-2:0 12px 32px -14px rgba(30,35,48,.18),0 2px 6px rgba(30,35,48,.05);
+  --sh-3:0 24px 60px -24px rgba(30,35,48,.32);
+
+  /* Motion */
+  --ease-out:cubic-bezier(.22,1,.36,1);   /* entrances, reveals */
+  --ease-io:cubic-bezier(.65,0,.35,1);    /* state changes, tints */
+  --ease-soft:cubic-bezier(.33,1,.68,1);  /* hovers, small UI */
+  --d-fast:.25s; --d-base:.6s; --d-slow:.9s;
+
+  /* Layers */
+  --z-canvas:0; --z-content:10; --z-sticky:50; --z-nav:100; --z-overlay:200;
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · Dhruvi Topiya</title>
+<meta name="claude:search" content="The living design system for a UI/UX designer's portfolio: principles, colour tokens with measured contrast, type scale, spacing, tint rhythm, motion, canvas motif, components and rules. Lettered sections with a side index, live swatches you can click to copy, and an easing demo.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<style>
+/* Docs chrome. Every value comes from tokens.css. */
+.d-top{position:sticky;top:0;z-index:var(--z-nav);background:rgba(250,250,247,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.d-top .wrap{display:flex;align-items:center;gap:12px;height:60px;max-width:1320px}
+.d-top .mk{width:32px;height:32px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:500 12px/1 var(--font-sans)}
+.d-top b{font-weight:500}.d-top span{color:var(--ink-3)}
+.d-top .v{margin-left:auto}
+.d-lay{max-width:1320px;margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px}
+.d-side{position:sticky;top:84px;align-self:start;padding-top:40px;display:grid;gap:2px}
+.d-side .label{margin-bottom:10px}
+.d-side a{font-size:14px;color:var(--ink-2);padding:6px 10px;border-radius:8px;display:flex;gap:10px}
+.d-side a i{font:400 11px/1.9 var(--font-mono);font-style:normal;color:var(--ink-3);width:12px}
+.d-side a.on{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
+@media(max-width:900px){.d-lay{grid-template-columns:minmax(0,1fr)}.d-side{display:none}}
+.d-hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+.d-hero h1{font-size:var(--fs-display);letter-spacing:-.04em;line-height:.98}
+.d-hero h1 span{color:var(--ink-3)}
+.d-hero p{font-size:var(--fs-lead);color:var(--ink-2);max-width:62ch;margin-top:20px}
+.d-sec{padding:72px 0;border-bottom:1px solid var(--line);position:relative}
+.d-sec>.label{display:flex;align-items:center;gap:8px}
+.d-sec>.label::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent)}
+.d-sec h2{font-size:var(--fs-h1);margin:14px 0 14px}
+.d-sec h3{font-size:var(--fs-h3);margin:40px 0 14px;letter-spacing:-.01em}
+.d-sec .lead{font-size:var(--fs-lead);color:var(--ink-2);max-width:64ch}
+.d-sec p+p{margin-top:12px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px}
+.card b{font-weight:500;display:block;margin-bottom:6px}
+.card p{color:var(--ink-2);font-size:15px}
+.card .label{display:block;margin-bottom:10px}
+.pending{border-style:dashed;background:transparent}
+.pending p{color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th{text-align:left;font:400 var(--fs-label)/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding:10px 12px;border-bottom:1px solid var(--line-strong)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td code,.card code{font:400 13px/1.4 var(--font-mono);background:var(--sunken);padding:2px 6px;border-radius:5px}
+.scroll{overflow-x:auto}
+/* Swatches */
+.sw{display:grid;grid-template-rows:96px auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;text-align:left;width:100%}
+.sw__c{display:flex;align-items:end;padding:12px 14px;font:500 22px/1 var(--font-sans);letter-spacing:-.02em}
+.sw__m{padding:12px 14px 14px;display:grid;gap:4px;font-size:14px}
+.sw__m b{font-weight:500}
+.sw__m code{font:400 12px/1.4 var(--font-mono);color:var(--ink-2)}
+.sw__m em{font-style:normal;color:var(--ink-2);font-size:13px}
+.sw__m .cr{font:400 12px/1.4 var(--font-mono);color:var(--ink-3)}
+.sw:hover{box-shadow:var(--sh-2)}
+/* Type specimens */
+.spec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.spec .mono{font-size:12px;color:var(--ink-3);line-height:1.6}
+@media(max-width:700px){.spec{grid-template-columns:minmax(0,1fr);gap:6px}}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.fam .card{padding:24px}
+.fam .aa{font-size:88px;line-height:1;letter-spacing:-.04em;margin-bottom:16px}
+/* Space bars */
+.sp{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;padding:6px 0;font:400 13px/1 var(--font-mono);color:var(--ink-2)}
+.sp i{display:block;height:14px;background:var(--tint-coral);border:1px solid var(--accent);border-radius:3px}
+.rad{display:flex;flex-wrap:wrap;gap:16px}
+.rad div{width:96px;height:96px;background:var(--surface);border:1px solid var(--line-strong);display:grid;place-items:end start;padding:10px;font:400 12px/1 var(--font-mono);color:var(--ink-2)}
+.elev{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px}
+.elev div{height:110px;background:var(--surface);border-radius:var(--r-md);display:grid;place-items:end start;padding:14px;font:400 12px/1 var(--font-mono);color:var(--ink-2)}
+/* Rhythm */
+.rhy{display:flex;flex-wrap:wrap;gap:6px}
+.rhy div{flex:1 1 120px;border-radius:var(--r-sm);padding:14px;min-height:88px;display:grid;align-content:space-between;font-size:14px;border:1px solid var(--line)}
+.rhy small{font:400 11px/1.3 var(--font-mono);color:var(--ink-2);letter-spacing:.04em}
+/* Easing demo */
+.ease{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ease__t{position:relative;height:28px;background:var(--sunken);border-radius:99px}
+.ease__d{position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;background:var(--accent)}
+.ease.run .ease__d{left:calc(100% - 22px)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--r-sm);background:var(--ink);color:#fff;font-size:15px;margin-top:16px}
+.do{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.do .card b::before{content:"Do · ";color:var(--hue-teal)}
+.do .card.no b::before{content:"Don't · ";color:var(--accent-text)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#fff;font:400 13px/1 var(--font-mono);padding:12px 16px;border-radius:10px;transition:all var(--d-fast) var(--ease-out);z-index:var(--z-overlay)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="d-top"><div class="wrap"><span class="mk">DT</span><b>Dhruvi Topiya</b><span>Design system</span><span class="label v">v0.1 · Dec 2026</span></div></header>
+<div class="d-lay">
+<aside class="d-side" aria-label="On this page"><span class="label">On this page</span><nav id="toc"></nav></aside>
+<main>
+<header class="d-hero">
+  <span class="label">Portfolio design system</span>
+  <h1>Precise, curious, <span>warm.</span></h1>
+  <p>The single source of truth for the portfolio. Tokens live in <code class="mono">css/tokens.css</code>. Change a token there and every section and preview here restyles. Every brand change is recorded in both places.</p>
+</header>
+
+<section class="d-sec" id="overview" data-t="Overview">
+  <span class="label">A · Overview</span>
+  <h2>The designer's canvas.</h2>
+  <p class="lead">A warm off-white page framed like a design-tool artboard. Colour arrives only through the work, the typed hero word and pixel-art scenes of Ahmedabad.</p>
+  <h3>Identity</h3>
+  <div class="grid">
+    <div class="card"><b>Visual identity</b><p>Paper ground, ink type, ruler margins and crosshair marks, one coral accent, four soft project tints.</p></div>
+    <div class="card"><b>Personality</b><p>Precise from systems work, a patent and research. Curious, the site rewards hovering. Warm, it shows a person, not a template.</p></div>
+    <div class="card"><b>Direction</b><p>Light theme only, two typefaces, generous space, real work shown as live UI fragments and clean mockups.</p></div>
+  </div>
+  <h3>Principles</h3>
+  <div class="grid">
+    <div class="card"><span class="label">01</span><b>Show the thinking</b><p>Every case study shows a decision and its result, not just screens.</p></div>
+    <div class="card"><span class="label">02</span><b>Proof, NDA-safe</b><p>Only real numbers and real work. Client details stay partial where contracts require it, and are labelled.</p></div>
+    <div class="card"><span class="label">03</span><b>Draw, then fill</b><p>Lines first, colour second. Motion explains and is calm under reduced motion.</p></div>
+    <div class="card"><span class="label">04</span><b>Light and fast</b><p>AA contrast for reading text, 44px targets, visible focus, no heavy libraries without a job.</p></div>
+  </div>
+</section>
+
+<section class="d-sec" id="mark" data-t="Mark">
+  <span class="label">B · Mark</span>
+  <h2>Monogram and wordmark.</h2>
+  <p class="lead">The approved quiet header uses the name as the wordmark: Dhruvi Topiya in Geist 500, role in Ink 3. The DT monogram is kept for the favicon and small spaces.</p>
+  <div class="grid" style="margin-top:24px">
+    <div class="card" style="display:flex;align-items:center;gap:12px"><span style="width:44px;height:44px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:500">DT</span><b style="margin:0">Dhruvi Topiya</b></div>
+    <div class="card" style="display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff"><span style="width:44px;height:44px;border-radius:10px;background:#fff;color:var(--ink);display:grid;place-items:center;font-weight:500">DT</span><b style="margin:0">Reversed, in the dark nav</b></div>
+  </div>
+</section>
+
+<section class="d-sec" id="colour" data-t="Colour">
+  <span class="label">C · Colour</span>
+  <h2>Colour palette.</h2>
+  <p class="lead">Neutrals carry about 90% of every screen. One coral accent, four project hues for the typed word and section bullets, and their tints for backgrounds. Contrast is measured live against Paper. Click a swatch to copy its variable.</p>
+  <h3>Neutrals</h3><div class="grid" id="sw-n"></div>
+  <h3>Accent</h3><div class="grid" id="sw-a"></div>
+  <h3>Project hues and tints</h3><div class="grid" id="sw-p"></div>
+  <h3>Rules</h3>
+  <div class="scroll"><table>
+    <tr><th>Rule</th><th>Detail</th></tr>
+    <tr><td>Accent budget</td><td>One accent element per viewport: the cursor, an active dot or one button.</td></tr>
+    <tr><td>Small text</td><td>Use Ink or Ink 2. Ink 3, Accent and the hues are for 24px and above or graphics only. Accent text uses <code>--accent-text</code>.</td></tr>
+    <tr><td>Client colours</td><td>A client palette (Orbit Mode, Corporate Gear) appears only inside its case study's style-guide block, never in portfolio chrome.</td></tr>
+  </table></div>
+</section>
+
+<section class="d-sec" id="type" data-t="Typography">
+  <span class="label">D · Typography</span>
+  <h2>Two typefaces, set tight.</h2>
+  <p class="lead">Geist carries headlines and reading text. Geist Mono carries labels, metadata and the short intro paragraph. Weights 400 and 500 only. Hierarchy comes from size and grey tone.</p>
+  <div class="fam" style="margin-top:28px">
+    <div class="card"><div class="aa">Aa</div><b>Geist · <code>--font-sans</code></b><p>400 and 500. Display, headings, body, buttons. Tracking −0.04em at display size to 0 at body.</p></div>
+    <div class="card"><div class="aa mono">Aa</div><b>Geist Mono · <code>--font-mono</code></b><p>400. Labels in uppercase with +0.08em tracking, metadata, coordinates, the hero intro paragraph.</p></div>
+  </div>
+  <h3>Scale in use</h3>
+  <div id="specs"></div>
+  <h3>Headline markup</h3>
+  <div class="scroll"><table>
+    <tr><th>Markup</th><th>Renders</th></tr>
+    <tr><td><code>plain</code></td><td>Ink, weight 500</td></tr>
+    <tr><td><code>&lt;span class="soft"&gt;</code></td><td>Ink 3 grey, used for the second hero line</td></tr>
+    <tr><td><code>&lt;span class="type" data-hue&gt;</code></td><td>Typed word in its project hue with a block cursor. One per page.</td></tr>
+  </table></div>
+</section>
+
+<section class="d-sec" id="layout" data-t="Spacing & layout">
+  <span class="label">E · Spacing &amp; layout</span>
+  <h2>8px scale, 12 columns.</h2>
+  <p class="lead">One container width, one gutter rule and one navbar height variable that every sticky element respects.</p>
+  <h3>Spacing scale</h3><div id="space"></div>
+  <h3>Layout tokens</h3>
+  <div class="scroll"><table>
+    <tr><th>Token</th><th>Value</th><th>Use</th></tr>
+    <tr><td><code>--container</code></td><td>1200px</td><td>Maximum content width</td></tr>
+    <tr><td><code>--gutter</code></td><td>20px to 48px</td><td>Side padding on every section</td></tr>
+    <tr><td><code>--nav-h</code></td><td>76px</td><td>Sticky tops and anchor offsets</td></tr>
+    <tr><td>Grid</td><td>12 columns</td><td>Text on columns 1 to 6, visuals 7 to 12</td></tr>
+    <tr><td>Section padding</td><td>120px desktop, 72px phones</td><td>Rhythm between chapters</td></tr>
+  </table></div>
+  <h3>Radius</h3><div class="rad" id="rad"></div>
+  <h3>Elevation</h3><div class="elev" id="elev"></div>
+</section>
+
+<section class="d-sec" id="rhythm" data-t="Tint rhythm">
+  <span class="label">F · Tint rhythm</span>
+  <h2>Paper, tint, paper.</h2>
+  <p class="lead">The page stays light. Built in the work index: the section background mixes 70% of the group tint into Paper while that group is in view. Each project group eases the background from Paper to its tint while in view, then back. Each section declares <code class="mono">data-tint</code>.</p>
+  <div class="rhy" id="rhy" style="margin-top:24px"></div>
+</section>
+
+<section class="d-sec" id="motion" data-t="Motion">
+  <span class="label">G · Motion</span>
+  <h2>Draw, then fill.</h2>
+  <p class="lead">Outlines appear first, colour second. One hero motion per screen. Cards respond, they do not perform. No bounce, no parallax on text.</p>
+  <h3>Easing and duration</h3>
+  <div id="eases"></div>
+  <button class="btn" id="easeRun">Play easings</button>
+  <h3>Pattern library</h3>
+  <div class="scroll"><table>
+    <tr><th>Pattern</th><th>Where</th><th>Mechanics</th></tr>
+    <tr><td>Venn draw and fill</td><td>Intro</td><td>Three full-width circles stroke in, hover floods one with a slow-swirling blurred gradient and pops small proof stickers. Scroll slides the outer circles apart, fills the centre, shrinks it to the coral dot</td></tr>
+    <tr><td>Dot collapse</td><td>Intro to hero</td><td>Scroll shrinks the overlap into the accent dot, which becomes the typing cursor</td></tr>
+    <tr><td>Typed word</td><td>Hero</td><td>Word cycles every 2.4s in its project hue with a block cursor</td></tr>
+    <tr><td>Card lift</td><td>Work index</td><td>Lift 4px, tint deepens, UI fragment plays, Open case study pill slides in</td></tr>
+    <tr><td>Count up</td><td>Case study metrics</td><td>Numbers count once when in view</td></tr>
+    <tr><td>Stepper fill</td><td>Process</td><td>Progress line fills as the reader scrolls</td></tr>
+    <tr><td>Pixel scenes</td><td>Hero strip, footer</td><td>Soft pixel landscape with a faded top edge. Hover dissolves to the next scene (1.1s), auto every 16s, click launches a kite or lantern</td></tr>
+  </table></div>
+  <h3>Rules</h3>
+  <div class="scroll"><table>
+    <tr><th>Rule</th><th>Detail</th></tr>
+    <tr><td>Properties</td><td>Animate transform, opacity, clip-path and stroke-dashoffset only</td></tr>
+    <tr><td>Reduced motion</td><td>Final states shown, typing and pixel loops paused</td></tr>
+  </table></div>
+</section>
+
+<section class="d-sec" id="motif" data-t="Canvas & pixel motif">
+  <span class="label">H · Canvas &amp; pixel motif</span>
+  <h2>Rulers, crosshairs, kites.</h2>
+  <p class="lead">Ruler ticks in the page margins and crosshairs at section corners make the site read as an artboard. Pixel-art scenes of Ahmedabad give it a home. The strip under the hero is a borderless landscape whose top rows fade into the page, so it never sits on top of content. Three scenes: Morning meadow (hills, trees, flowers, butterflies), Sabarmati at dusk (lavender hills, striped sun, minarets, lanterns on the water) and Uttarayan (pastel rooftops, temple flag, kites). Hovering dissolves to the next scene pixel by pixel, it also advances every 16 seconds. Click launches a kite or a lantern. Code: <code>js/pixel-scene.js</code>, reused by the footer.</p>
+  <div class="do">
+    <div class="card"><b>keep it quiet</b><p>Rulers and crosshairs in Line and Line strong only. Decorative, aria-hidden.</p></div>
+    <div class="card no"><b>compete with work</b><p>No pixel art behind case-study text or mockups.</p></div>
+  </div>
+</section>
+
+<section class="d-sec" id="components" data-t="Components">
+  <span class="label">I · Components</span>
+  <h2>Built one at a time.</h2>
+  <p class="lead">Each component is added here when its section is approved.</p>
+  <div class="grid" style="margin-top:24px">
+    <div class="card"><span class="label">Step 1 · Approved</span><b>Header · Quiet bar (B)</b><p>Transparent full-width bar. Name in Geist 500 with role in Ink 3, lowercase links with an underline that draws in from the left. Frosted Paper ground with hairline after 40px of scroll, hides on scroll down past 240px, returns on scroll up. Coral pulsing Open to work dot. Phone: menu button opens large stacked links. Files: <code>sections/01-header/header.css</code>, <code>header.js</code>, <code>header.html</code>.</p></div>
+    <div class="card"><span class="label">Step 2 · Approved</span><b>Intro and hero</b><p>Pinned stage. Three circles span the full width (the user, where I work, the business). Hover floods a circle with a swirling gradient and pops small proof stickers (research paper, patent, award, client brands). Scroll slides the outer circles away, fills the centre and shrinks it into the coral dot that becomes the typing cursor. Hero with typed word, mono intro, two buttons, and the pixel landscape at the bottom that changes on hover. Files: <code>sections/02-intro/</code>, <code>js/pixel-scene.js</code>.</p></div>
+    <div class="card"><span class="label">Step 3 · In review</span><b>Work index and project card</b><p>Head with count and a sliding filter (All, Client, Product, Research). Groups with a hue square, count and note. First card of a group is a full-width feature (visual 7, text 5), the rest sit in a 3-column grid. Card: tinted visual panel, mono label, title, outcome line, role, tag chips, Open case study. Media comes from the real project files: the client's packaging photo next to the AI render (50GRAMS), social reels in phone frames (SwagHQ), full mockups with backgrounds removed, real site screens layered as browser frames, the Orbitmode hero animation rebuilt as a live particle wordmark, and the client feedback quote. Design files are used only to extract colours and fonts, never shown as images. Client cards carry a Visit live site link. Hover lifts the panel, deepens the tint and animates the media (images fan out, phones slide in, browser frames spread, the walkthrough plays). A dark Open cursor follows the pointer. The section background eases to each group tint. Client cards carry a Client work, details limited tag. Content lives in <code>js/projects.js</code>.</p></div>
+    <div class="card"><span class="label">Step 4 · In review</span><b>Case study template</b><p>One page, <code>case.html?p=slug</code>, filled from <code>js/cases.js</code>. Hero with title, outcome line and a meta table (client, role, timeline, tools, scope). Hero visual reuses the work card visual, or a full walkthrough video in a browser frame. Big stat row in Geist 400. Overview statement. Story tabs (Goal, Challenge, Approach, Outcome) with a sliding ink line. Process stepper with a sticky title and a progress bar in the group hue, steps light up as you scroll. Before and after pair. Style guide: copyable swatches with role notes, type specimens, trait chips. Gallery (labelled UI design for interface projects), client feedback card with the real email, role and takeaways, then a tinted Next case study band. Journey block: a game-style level map on a pixel grid, numbered level tiles with a hard ink shadow, a small white pixel sports bike that rides the path as you scroll, a sticky HUD with level count and XP bar, stars that pop on each cleared level and a finish card. Problem to solution pairs and a redesigned sitemap for app projects. Every block is optional.</p></div>
+    <div class="card"><span class="label">Step 5 · In review</span><b>About</b><p>Two-column head: heading with a coral tint marker that draws in, bio in lead size. Fact row of four numbers that count up (client brands, product case studies, patent, IEEE paper), only real figures. Experience table: mono date column, role and place, a note that opens on hover (always open on touch and for the current role), coral dot marks the current job. How I work as four numbered steps. Tool chips with a teal edge for design tools and a butter edge (<code>--hue-butter</code>) for build and AI tools. Files: <code>sections/05-about/</code>.</p></div>
+    <div class="card"><span class="label">Step 6 · In review</span><b>Footer</b><p>Display-size contact line with a grey second line, ink pill email link and a Copy email button that turns teal on success. Meta row: LinkedIn, resume PDF, Ahmedabad with a live IST clock, current role with a green <code>--ok</code> pulse. Full-width Sabarmati dusk pixel scene (tap floats a lantern) fading into a lilac ground, then a <code>--dusk</code> base bar with back to top. Files: <code>sections/06-footer/</code>.</p></div>
+  </div>
+</section>
+
+<section class="d-sec" id="imagery" data-t="Imagery">
+  <span class="label">J · Imagery</span>
+  <h2>Real work, cleanly framed.</h2>
+  <p class="lead">Mobile mockups with the background removed on soft tints. Live UI fragments over screenshots. Figma process screenshots are never shown, their content is redesigned in this system.</p>
+  <div class="do">
+    <div class="card"><b>label NDA work</b><p>A small tag reads Client work, details limited. No password walls.</p></div>
+    <div class="card no"><b>show raw process files</b><p>No Figma canvases, sticky notes or wireframe dumps.</p></div>
+  </div>
+</section>
+
+<section class="d-sec" id="voice" data-t="Voice & copy">
+  <span class="label">K · Voice &amp; copy</span>
+  <h2>Short, plain, first person.</h2>
+  <p class="lead">One idea per sentence. Headlines are two lines, the second softer. Never invent results, numbers, clients or quotes.</p>
+</section>
+
+<section class="d-sec" id="responsive" data-t="Responsive">
+  <span class="label">L · Responsive</span>
+  <h2>Phone first.</h2>
+  <p class="lead">Breakpoints at 390, 720, 960 and 1200. Ruler margins hide below 700px. Hover effects become tap or in-view versions on touch.</p>
+</section>
+
+<section class="d-sec" id="a11y" data-t="Accessibility">
+  <span class="label">M · Accessibility</span>
+  <h2>The floor, not the goal.</h2>
+  <p class="lead">AA contrast for all reading text, 44px targets, visible coral focus rings, reduced motion respected, decorative graphics hidden from screen readers.</p>
+</section>
+
+<section class="d-sec" id="perf" data-t="Performance" style="border:0">
+  <span class="label">N · Performance</span>
+  <h2>Fast by default.</h2>
+  <p class="lead">Plain HTML, CSS and small scripts. Two font files per family. Videos lazy-load with a poster frame. Images in WebP.</p>
+</section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+  const css=getComputedStyle(document.documentElement);
+  const v=n=>css.getPropertyValue(n).trim();
+  const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+  const cr=(a,b)=>{const x=[lum(a),lum(b)].sort((p,q)=>q-p);return ((x[0]+.05)/(x[1]+.05)).toFixed(1)};
+  const sw=(name,role,dark)=>{const h=v(name).toUpperCase();const r=cr(h,v('--paper'));return `<button class="sw" data-var="${name}"><span class="sw__c" style="background:${h};color:${dark?'#fff':'var(--ink)'}">Aa</span><span class="sw__m"><b>${h}</b><code>${name}</code><em>${role}</em><span class="cr">${r}:1 on Paper</span></span></button>`};
+  const put=(id,arr)=>document.getElementById(id).innerHTML=arr.map(a=>sw(...a)).join('');
+  put('sw-n',[['--paper','Page background'],['--surface','Cards, pills, menus'],['--sunken','Meta columns, spec blocks'],['--line','Dividers, ruler ticks'],['--line-strong','Circle strokes, crosshairs'],['--ink','Headings, body, dark nav',1],['--ink-2','Secondary text, mono intro',1],['--ink-3','Grey hero line, large only',1]]);
+  put('sw-a',[['--accent','Fills, dots, cursor. Large only',1],['--accent-text','Links, small labels',1]]);
+  put('sw-p',[['--hue-coral','Client work',1],['--tint-coral','Client work ground'],['--hue-teal','Product case studies',1],['--tint-teal','Product ground'],['--hue-blue','Research, patent, award',1],['--tint-blue','Research ground'],['--hue-violet','Visuals gallery',1],['--tint-violet','Visuals ground'],['--tint-butter','Hobby cards, stickers'],['--hue-butter','AI and build tool marker',1],['--dusk','Footer base bar',1],['--ok','Available status dot',1]]);
+  const specs=[['Display','--fs-display','96 / 48 · 500 · −0.04em','I design how stores sell.',-.04],['H1','--fs-h1','64 / 36 · 500 · −0.03em','Selected work',-.03],['H2','--fs-h2','40 / 28 · 500 · −0.02em','From questions to shipped things',-.02],['H3','--fs-h3','24 / 20 · 500 · −0.01em','B2B ordering, rebuilt',-.01],['Stat','--fs-stat','72 / 44 · 500 · tabular','3rd',-.04],['Lead','--fs-lead','19 / 17 · 400 · 1.55','A short lead that sets up the section in one or two lines.',0],['Body','--fs-body','16 · 400 · 1.6','Reading text for case studies and descriptions.',0]];
+  document.getElementById('specs').innerHTML=specs.map(s=>`<div class="spec"><div class="mono">${s[0]}<br>${s[2]}<br><code>${s[1]}</code></div><div style="font-size:var(${s[1]});font-weight:${s[4]?500:400};letter-spacing:${s[4]}em;line-height:1.1;font-variant-numeric:tabular-nums">${s[3]}</div></div>`).join('')+`<div class="spec"><div class="mono">Mono intro<br>14 · 400 · 1.75</div><p class="mono" style="font-size:var(--fs-mono);line-height:1.75;color:var(--ink-2);max-width:60ch">I'm a UI/UX designer in Ahmedabad working on e-commerce and B2B products.</p></div><div class="spec"><div class="mono">Label<br>12 · uppercase · +0.08em</div><span class="label">N°01 · Client work · 2026</span></div>`;
+  document.getElementById('space').innerHTML=['--s1','--s2','--s3','--s4','--s6','--s8','--s12','--s15'].map(n=>`<div class="sp"><span>${n} · ${v(n)}</span><i style="width:${v(n)}"></i></div>`).join('');
+  document.getElementById('rad').innerHTML=['--r-xs','--r-sm','--r-md','--r-lg','--r-xl','--r-pill'].map(n=>`<div style="border-radius:${n==='--r-pill'?'48px':v(n)}">${n.slice(4)} · ${v(n)}</div>`).join('');
+  document.getElementById('elev').innerHTML=[['--sh-1','Hairline, tabs'],['--sh-2','Cards, toolbar'],['--sh-3','Floating nav, hover']].map(e=>`<div style="box-shadow:var(${e[0]})">${e[0]}<br>${e[1]}</div>`).join('');
+  document.getElementById('rhy').innerHTML=[['Intro','paper','--paper'],['Hero','paper','--paper'],['Client work','tint-coral','--tint-coral'],['Product case studies','tint-teal','--tint-teal'],['Visuals','tint-violet','--tint-violet'],['Research','tint-blue','--tint-blue'],['About','paper','--paper'],['Footer','pixel dusk','--tint-butter']].map(r=>`<div style="background:var(${r[2]})"><span>${r[0]}</span><small>${r[1]}</small></div>`).join('');
+  const eases=[['ease-out · entrances','--ease-out','--d-slow'],['ease-io · state changes','--ease-io','--d-base'],['ease-soft · hovers','--ease-soft','--d-fast']];
+  document.getElementById('eases').innerHTML=eases.map(e=>`<div class="ease"><span class="mono" style="font-size:13px;color:var(--ink-2)">${e[0]}<br>${v(e[2])}</span><div class="ease__t"><span class="ease__d" style="transition:left var(${e[2]}) var(${e[1]})"></span></div></div>`).join('');
+  document.getElementById('easeRun').addEventListener('click',()=>document.querySelectorAll('.ease').forEach(e=>e.classList.toggle('run')));
+  const toast=document.getElementById('toast');
+  document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',async()=>{const t='var('+b.dataset.var+')';try{await navigator.clipboard.writeText(t);toast.textContent='Copied '+t}catch(e){toast.textContent=t}toast.classList.add('on');clearTimeout(toast._h);toast._h=setTimeout(()=>toast.classList.remove('on'),1600)}));
+  const secs=[...document.querySelectorAll('.d-sec')];
+  const toc=document.getElementById('toc');
+  toc.innerHTML=secs.map((s,i)=>`<a href="#${s.id}"><i>${String.fromCharCode(65+i)}</i>${s.dataset.t}</a>`).join('');
+  const links=[...toc.querySelectorAll('a')];
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>

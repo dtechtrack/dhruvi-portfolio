@@ -1,0 +1,6 @@
+/* Demo scaffold only: placeholder content so header behaviour can be tested on scroll. Not part of the final site. */
+.demo-sec{min-height:92svh;display:grid;place-items:center;position:relative;border-bottom:1px solid var(--line)}
+.demo-sec:nth-child(even){background:var(--sunken)}
+.demo-sec .ph{text-align:center;display:grid;gap:12px}
+.demo-sec h2{font-size:var(--fs-h1);color:var(--line-strong)}
+.demo-sec .cross{top:24px;left:40px}.demo-sec .cross.r{left:auto;right:40px}

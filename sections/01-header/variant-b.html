@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header B · Quiet bar</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+/* ===== Header B · Quiet bar =====
+   Transparent full-width bar, name left, lowercase links right.
+   After 40px of scroll it gains a frosted paper ground and hairline.
+   Hides while scrolling down, returns on scroll up. */
+.hd{position:fixed;inset:0 0 auto 0;z-index:var(--z-nav);height:var(--nav-h);
+  transition:transform var(--d-base) var(--ease-io),background var(--d-fast),box-shadow var(--d-fast)}
+.hd .wrap{height:100%;display:flex;align-items:center;gap:24px;max-width:none;padding-inline:clamp(20px,5vw,72px)}
+.hd.solid{background:rgba(250,250,247,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--line)}
+.hd.away{transform:translateY(-100%)}
+.hd__id{display:flex;align-items:baseline;gap:8px;font-size:15px;white-space:nowrap}
+.hd__id b{font-weight:500;letter-spacing:-.01em}
+.hd__id span{color:var(--ink-3)}
+.hd__nav{margin-left:auto;display:flex;gap:28px}
+.hd__nav a{position:relative;font-size:15px;color:var(--ink-2);padding:6px 0;transition:color var(--d-fast)}
+.hd__nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:right;transition:transform var(--d-base) var(--ease-out)}
+.hd__nav a:hover,.hd__nav a.on{color:var(--ink)}
+.hd__nav a:hover::after,.hd__nav a.on::after{transform:scaleX(1);transform-origin:left}
+.hd__status{display:flex;align-items:center;gap:8px;font:400 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding-left:24px;border-left:1px solid var(--line)}
+.hd__status i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(229,83,61,.5);animation:pulse 2.4s var(--ease-out) infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(229,83,61,0)}100%{box-shadow:0 0 0 0 rgba(229,83,61,0)}}
+.hd__menu{display:none;margin-left:auto;font-size:15px}
+.hd > *{animation:drop var(--d-base) var(--ease-out) .15s both}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media(max-width:720px){
+  .hd__nav,.hd__status{display:none}.hd__menu{display:block}
+  .hd.open{background:var(--paper);height:auto;box-shadow:0 1px 0 var(--line)}
+  .hd.open .wrap{flex-wrap:wrap;padding-block:22px}
+  .hd.open .hd__nav{display:flex;flex-direction:column;gap:0;width:100%;margin:0}
+  .hd.open .hd__nav a{font-size:28px;letter-spacing:-.02em;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line)}
+  .hd.open .hd__nav a::after{display:none}
+}
+</style>
+</head>
+<body class="canvas">
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="hd__id" href="#top"><b>Dhruvi Topiya</b><span>UI/UX Designer</span></a>
+    <nav class="hd__nav" aria-label="Main">
+      <a href="#work">work</a><a href="#about">about</a><a href="#research">research</a><a href="#contact">contact</a>
+    </nav>
+    <span class="hd__status"><i></i>Open to work</span>
+    <button class="hd__menu" aria-expanded="false">menu</button>
+  </div>
+</header>
+<main id="top">
+  <section class="demo-sec" id="intro"><span class="cross"></span><span class="cross r"></span><div class="ph"><span class="label">Intro section</span><h2>Designed in step 2</h2><p class="mono" style="color:var(--ink-2)">Scroll to test the header.</p></div></section>
+  <section class="demo-sec" id="work"><div class="ph"><span class="label">N°01 · Work</span><h2>Work</h2></div></section>
+  <section class="demo-sec" id="about"><div class="ph"><span class="label">N°02 · About</span><h2>About</h2></div></section>
+  <section class="demo-sec" id="research"><div class="ph"><span class="label">N°03 · Research</span><h2>Research</h2></div></section>
+  <section class="demo-sec" id="contact"><div class="ph"><span class="label">N°04 · Contact</span><h2>Contact</h2></div></section>
+</main>
+<script>
+{
+  const hd=document.getElementById('hd');
+  const links=[...hd.querySelectorAll('.hd__nav a')];
+  const menu=hd.querySelector('.hd__menu');
+  let last=scrollY;
+  addEventListener('scroll',()=>{const y=scrollY;hd.classList.toggle('solid',y>40);if(!hd.classList.contains('open'))hd.classList.toggle('away',y>last&&y>240);last=y},{passive:true});
+  menu.addEventListener('click',()=>{const o=!hd.classList.contains('open');hd.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'close':'menu'});
+  links.forEach(a=>a.addEventListener('click',()=>{hd.classList.remove('open');menu.textContent='menu'}));
+  const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section').forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>

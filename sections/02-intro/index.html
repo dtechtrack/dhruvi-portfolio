@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intro and hero · Dhruvi Topiya</title>
+<link rel="stylesheet" href="../../css/tokens.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../01-header/header.css">
+<link rel="stylesheet" href="intro.css">
+<style>.next{min-height:80svh;display:grid;place-items:center;border-top:1px solid var(--line);background:var(--sunken)}.next h2{font-size:var(--fs-h1);color:var(--line-strong)}</style>
+</head>
+<body class="canvas">
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="hd__id" href="#top"><b>Dhruvi Topiya</b><span>UI/UX Designer</span></a>
+    <nav class="hd__nav" aria-label="Main">
+      <a href="#work">work</a><a href="#about">about</a><a href="#research">research</a><a href="#contact">contact</a><a href="https://www.linkedin.com/in/dhruvi-topiya/" target="_blank" rel="noopener">linkedin ↗</a>
+    </nav>
+    <span class="hd__status"><i></i>Open to work</span>
+    <button class="hd__menu" aria-expanded="false">menu</button>
+  </div>
+</header>
+<main id="top">
+<section class="intro" id="intro">
+  <div class="intro__stage">
+    <div class="venn" id="venn">
+      <div class="vn" id="vn">
+        <div class="c c0"><i class="g"></i></div>
+        <div class="c c2"><i class="g"></i></div>
+        <div class="c c1"><i class="g"></i></div>
+        <svg viewBox="0 0 1600 700" aria-hidden="true">
+          <circle cx="430" cy="350" r="330" pathLength="100"/>
+          <circle cx="800" cy="350" r="330" pathLength="100"/>
+          <circle cx="1170" cy="350" r="330" pathLength="100"/>
+          <text x="265" y="355">the user</text>
+          <text class="sm" x="615" y="355">research</text>
+          <text class="core" x="800" y="355">where I work</text>
+          <text class="sm" x="985" y="355">strategy</text>
+          <text x="1335" y="355">the business</text>
+        </svg>
+        <span class="pop tag g0" style="--x:17%;--y:13%;--r:-6deg;--h:#F2785C">UX research</span>
+        <span class="pop chip g0" style="--x:7%;--y:44%;--r:4deg">Competitor analysis</span>
+        <span class="pop note g0" style="--x:13%;--y:80%;--r:3deg"><small>Research paper</small>IEEE OCIT 2025</span>
+        <span class="pop chip g0" style="--x:29%;--y:91%;--r:-3deg">User flows</span>
+        <span class="pop note g1" style="--x:42%;--y:12%;--r:-3deg"><small>Award</small>3rd place, Best UI/UX, state level</span>
+        <span class="pop chip g1" style="--x:59%;--y:10%;--r:4deg">Ahmedabad, India</span>
+        <span class="pop seal g1" style="--x:62%;--y:70%;--r:8deg;--h:#3FB6A8">Patent published</span>
+        <a class="pop go g1" href="#work" style="--x:50%;--y:82%">Explore work <span>↓</span></a>
+        <span class="pop tag g2" style="--x:83%;--y:13%;--r:5deg;--h:#5B7FE8">E-commerce</span>
+        <span class="pop chip g2" style="--x:94%;--y:44%;--r:-4deg">B2B platforms</span>
+        <span class="pop seal g2" style="--x:86%;--y:80%;--r:-8deg;--h:#5B7FE8">4 client brands</span>
+        <span class="pop chip g2" style="--x:71%;--y:91%;--r:3deg">Design systems</span>
+      </div>
+      <p class="venn__say">Good design is where<br><span>three things meet.</span></p>
+      <div class="venn__hint label"><i></i>Hover the circles, then scroll</div>
+    </div>
+    <span class="dot" id="dot"></span>
+    <div class="hero" id="hero">
+      <div class="hero__in">
+        <p class="hero__who"><b>Dhruvi Topiya</b> · UI/UX and Product Designer · Ahmedabad, India</p>
+        <h1>I design <span class="type" id="type">online stores</span><span class="cur" id="cur"></span><br>that are easy to use<span class="soft">and ready for developers.</span></h1>
+        <div class="hero__row">
+          <p class="hero__intro">UI/UX designer at <b>Kaushalam Digital</b>, shipping work for <b>4 client brands</b> across e-commerce, B2B and marketing. I own the full flow: <b>UX research</b>, user flows, responsive UI, <b>design systems</b> and developer handoff. I also prototype in code with <b>AI tools</b>, so ideas get tested before they get built.</p>
+          <div class="hero__cta"><a class="btn btn--ink" href="#work">See selected work</a><a class="btn btn--line" href="../../assets/dhruvi-topiya-resume.pdf" target="_blank" rel="noopener">View resume ↗</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="strip" id="strip"><canvas id="sky" aria-label="Pixel art landscape. Hover to change the scene, tap to fly a kite."></canvas><span class="strip__tip" id="tip">Hover to change the scene</span></div>
+  </div>
+</section>
+<section class="next" id="work"><div style="text-align:center"><span class="label">N°01 · Work</span><h2>Project display, step 3</h2></div></section>
+<section class="next" id="about"><div style="text-align:center"><span class="label">N°02 · About</span><h2>Later step</h2></div></section>
+<section class="next" id="research" hidden></section>
+<section class="next" id="contact" hidden></section>
+</main>
+<script src="../01-header/header.js"></script>
+<script src="../../js/pixel-scene.js"></script>
+<script src="intro.js"></script>
+</body>
+</html>

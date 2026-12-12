@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhruvi portfolio · build review</title>
+<meta name="claude:search" content="Review hub for a UI/UX designer portfolio being built one section at a time. Lists each step with its status and opens the live preview of each section and the design system page.">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<style>
+body{padding:56px var(--gutter)}
+.in{max-width:960px;margin:0 auto}
+h1{font-size:var(--fs-h1);margin:10px 0 12px}
+.in>p{color:var(--ink-2);max-width:60ch}
+.list{margin-top:36px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;transition:box-shadow var(--d-fast),transform var(--d-fast) var(--ease-soft)}
+a.row:hover{box-shadow:var(--sh-2);transform:translateY(-2px)}
+.row .n{font:400 13px/1 var(--font-mono);color:var(--ink-3)}
+.row b{font-weight:500;font-size:18px;letter-spacing:-.01em}
+.row p{color:var(--ink-2);font-size:14px;margin-top:2px}
+.st{font:400 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:99px;white-space:nowrap}
+.st.ok{background:var(--tint-teal);color:#0B6E62}.st.rv{background:var(--tint-coral);color:var(--accent-text)}.st.wait{background:var(--sunken);color:var(--ink-2)}
+.row.off{opacity:.6}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) auto}.row .n{display:none}}
+</style>
+</head>
+<body>
+<div class="in">
+  <span class="label">Build review</span>
+  <h1>Built one section at a time.</h1>
+  <p>Open the step marked In review, try it, then approve or ask for changes. Approved steps stay here for reference.</p>
+  <div class="list">
+    <a class="row" href="index.html#top" style="border-color:var(--ink)"><span class="n">▶</span><span><b>Full page so far</b><p>Header, intro and work index joined into the real homepage.</p></span><span class="st rv">Open</span></a>
+    <a class="row" href="sections/03-work/index.html"><span class="n">03</span><span><b>Project display</b><p>Grouped work index with filter, feature cards and hover animations.</p></span><span class="st rv">In review</span></a>
+    <a class="row" href="sections/02-intro/index.html"><span class="n">02</span><span><b>Intro and hero</b><p>Venn intro, typed hero, full-colour Ahmedabad pixel strip visible from the first screen.</p></span><span class="st ok">Approved</span></a>
+    <a class="row" href="sections/01-header/index.html"><span class="n">01</span><span><b>Header</b><p>Quiet bar (B) chosen. The comparison page is kept for reference.</p></span><span class="st ok">Approved · B</span></a>
+    <a class="row" href="design-system.html"><span class="n">DS</span><span><b>Design system</b><p>Tokens, colour, type, motion and components. Updated with every approved step.</p></span><span class="st ok">Live</span></a>
+    <a class="row" href="sections/06-footer/index.html"><span class="n">06</span><span><b>Footer and contact</b><p>Big contact line, copy email, LinkedIn and resume, live Ahmedabad clock, Sabarmati dusk pixel scene with lanterns.</p></span><span class="st rv">In review</span></a>
+    <a class="row" href="sections/05-about/index.html"><span class="n">05</span><span><b>About</b><p>Short bio, four factual numbers, experience and education table, how I work, tools.</p></span><span class="st rv">In review</span></a>
+    <a class="row" href="sections/04-case/index.html"><span class="n">04</span><span><b>Case study template</b><p>All 8 case studies: 4 client projects from their docs, Corporate Gear, and the 3 apps redesigned from their Figma info.</p></span><span class="st rv">In review</span></a>
+  </div>
+</div>
+</body>
+</html>
