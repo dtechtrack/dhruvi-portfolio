@@ -28,6 +28,8 @@
   if(C.hero&&!C.video&&window.WORK_VISUAL)out.push(`<div class="wrap"><div class="card in cs__visual"><div class="vis">${WORK_VISUAL(Object.assign({},P,C.hero,{quote:null}))}</div></div></div>`);
   if(C.video)out.push(`<div class="wrap"><figure class="cs__video"><div class="br__bar"><i></i><i></i><i></i><span>${esc(C.video.url||'')}</span></div><video src="${A+C.video.src}" poster="${C.video.poster?A+C.video.poster:''}" controls muted playsinline preload="metadata"></video><figcaption>${esc(C.video.cap||'')}</figcaption></figure></div>`);
 
+  /* flow: the journey designed, as a numbered chain */
+  if(C.flow)out.push(`<section class="cs__flow wrap rv"><span class="label">${esc(C.flow.label)}</span><ol>${C.flow.steps.map((s,i)=>`<li style="--i:${i}"><i>${String(i+1).padStart(2,'0')}</i>${esc(s)}</li>`).join('')}</ol></section>`);
   /* stats */
   if(C.stats)out.push(`<section class="cs__stats wrap">${C.stats.map(s=>`<div class="rv"><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join('')}</section>`);
 

@@ -9,7 +9,7 @@ window.CASES={
 'orbitmode-media':{
   client:'Orbitmode Media',kind:'Agency website',
   meta:[['Client','Orbitmode Media, a branding and marketing agency in Rajkot'],['Role','AI-assisted UI/UX designer, end to end'],['Timeline','3 to 4 days'],['Tools','Claude, Cursor'],['Scope','Research, requirements, brand guidelines, website design, AI-assisted build']],
-  stats:[['3–4','days from brief to launch'],['4','services, each with its own path to a call'],['6','story chapters, problem to contact'],['1','brand system the client keeps']],
+  stats:[['3–4','days from brief to live site'],['4','services, each with its own path to a strategy call'],['Solo','research, brand, UI and AI-assisted build, end to end']],
   overview:'An agency that builds brands needed a website that proves it can. The site had to show the work, explain four services and turn visitors into strategy calls, and it had to ship in under a week.',
   story:{
     Goal:['A website that does for Orbitmode what Orbitmode does for its clients: shows the work, explains the services and starts conversations.','One obvious action everywhere: book a free strategy call.'],
@@ -43,7 +43,7 @@ window.CASES={
   client:'50GRAMS',kind:'Brand website and product imagery',
   meta:[['Client','50GRAMS Greek Yogurt, a US launch-stage brand'],['Role','Visual designer and UI/UX designer, in a design team'],['Platform','Shopify'],['Tools','Cursor, Claude MCP, Higgsfield, ChatGPT, Gemini'],['Scope','Website UX/UI, brand guidelines, design system, product imagery']],
   hero:{visual:'compare',imgs:['50g-ref.webp','50g-vanilla.webp']},
-  stats:[['50g','protein in one 6oz cup, the promise the site sells'],['2','flavours, Plain and Vanilla'],['3','AI image tools compared'],['0','product photoshoots']],
+  stats:[['12','product images generated to match the real pack'],['2','flavours, Plain and Vanilla'],['3','AI image tools: Higgsfield, ChatGPT, Gemini'],['0','product photoshoots']],
   overview:'The product and its packaging already existed. The brand needed a website that could sell a bold claim to busy people and support a preorder launch, plus a full library of product images that match the real pack exactly.',
   story:{
     Goal:['A website that tells the brand story and leads to a preorder.','Product images faithful enough that what arrives at the door looks like what the site showed.'],
@@ -73,35 +73,33 @@ window.CASES={
 
 'corporate-gear':{
   client:'Corporate Gear',kind:'E-commerce redesign',
-  meta:[['Project','Corporate Gear, a B2B store for premium branded apparel'],['Role','UI/UX designer'],['Tools','Figma'],['Scope','Storefront UX, design system, component library, walkthrough']],
+  meta:[['Project','Corporate Gear, a B2B store for premium branded apparel'],['Role','UI/UX designer'],['Tools','Figma'],['Scope','The complete storefront, from sign in to checkout']],
   hero:{visual:'deck',url:'corporategear.com',imgs:['cg-plp.webp','cg-pdp.webp'],poster:'cg-poster.webp',video:'cg-preview.mp4'},
   video:{src:'cg-walkthrough.mp4',poster:'cg-poster.webp',url:'corporategear.com · full walkthrough',cap:'The whole site, start to finish: browsing, product pages, customising and checkout.'},
-  stats:[['6–600','units per order, the range the store is designed for'],['1','solid black action per view'],['4px','grid behind every layout'],['0px','corners on buttons, fields and cards']],
-  overview:'Business buyers order 6 to 600 units for a team or an event. They compare prices, check minimums and need proof their logo will look right. The redesign keeps the interface quiet so the product and the numbers carry the page.',
+  flow:{label:'The journey I designed, end to end in Figma',steps:['Sign in','Home','Brands','Product listing','Product page','Customise logo','Quantity and sizes','Cart','Checkout']},
+  overview:'I designed the Corporate Gear storefront end to end in Figma, every screen from sign in to checkout. Business buyers order branded apparel in bulk for teams and events, so each screen keeps the garment, the bulk price and the next step in view.',
   story:{
     Goal:['A storefront where every screen has one job: show the garment, make the bulk price obvious and move the buyer to customise.'],
-    Challenge:['Bulk pricing has many parts: MSRP, price per item, minimum order and units per colour.','Buyers need confidence that their logo will look right before they order.','A large catalogue across brands, categories and colours.'],
-    Approach:['Four rules first: product first, price you can trust, one black action, structured not soft.','A token-based design system: Poppins, black and white with one blue, square corners, 4px rhythm.','A component library built from those tokens, then every storefront page assembled from it.'],
-    Outcome:['A full storefront redesign with a consistent visual language.','A documented design system and component library with specs.','A walkthrough showing the complete buying journey.']
+    Challenge:['Bulk pricing has many parts: price per item, minimum order and units per colour.','Buyers need confidence that their logo will look right before they order.','A large catalogue across brands, categories and colours.'],
+    Approach:['Mapped the whole buying journey first, from sign in to placing the order.','Designed every screen in Figma around the product and the bulk price.','Kept one visual system across all screens: Poppins, black and white with one blue, square corners.'],
+    Outcome:['A complete storefront in Figma, from sign in to checkout.','One consistent visual language across every screen.','A walkthrough video of the full buying journey.']
   },
   steps:[
-    ['Buyer research','Who buys, how many units, what they compare and what makes them hesitate. Price, minimums and logo proof came up every time.'],
-    ['Principles','Product first, price you can trust, one black action per view, structured not soft.'],
-    ['Design tokens','Colour, type, spacing, radius and grid as tokens. Black and white carry 90% of every page, blue marks links and selection, red, yellow and green only mean sale, top pick and stock.'],
-    ['Components','Navigation, buttons, forms, badges, colour selectors, product card, pricing, filters, order details, logo upload, support and footer, each with specs.'],
-    ['Storefront','Home, product listing, product page, customise and cart, assembled from the library.'],
+    ['Map the journey','Every step a buyer takes, from signing in to placing a bulk order.'],
+    ['Design the screens','Home, brands, product listing, product page, logo customisation, quantity and sizes, cart and checkout.'],
+    ['One visual system','Poppins for everything, black and white with one blue, square corners, so every screen reads as one store.'],
     ['Walkthrough','A recorded run through the whole site to show how it works end to end.']
   ],
   style:{
-    note:'The design system behind the storefront.',
+    note:'The visual system behind the storefront.',
     colours:[['Ink','#111111','Text, the one solid action'],['Surface','#F5F5F6','Soft product ground'],['Blue','#0084D6','Links, selection, counters'],['Sky','#4B98E9','Announcement bar'],['Sale','#D90F3F','Sale only'],['Top pick','#FFDE71','Top pick only'],['Stock','#2F9E44','In stock only']],
     fonts:[['Family','Poppins','One family, five weights, for everything','Poppins,system-ui,sans-serif',600]],
-    traits:['Product first','Price you can trust','One black action','Square corners','4px grid','True fabric colour']
+    traits:['Product first','One black action','Square corners','True fabric colour']
   },
   galleryLabel:'UI design',galleryRatio:'16/10',
-  gallery:[{img:'cg-figma.webp',cap:'All storefront screens in Figma: home, listing, product page, customise, cart, account and checkout, desktop flows',wide:true,fit:'contain'}],
-  did:['Buyer research and principles','Design tokens and the design system','Component library with specs','Storefront page design'],
-  learned:['In B2B retail the numbers are the content. Price, minimums and stock need one fixed place.','Strict rules (one black action, square corners) make a big catalogue feel calm.','Documenting specs next to live components keeps design and build aligned.']
+  gallery:[{img:'cg-figma.webp',cap:'All storefront screens in Figma: sign in, home, listing, product page, customise, cart and checkout',wide:true,fit:'contain'}],
+  did:['The full buying journey, sign in to checkout','Every storefront screen in Figma','Visual system: type, colour, buttons and cards','Walkthrough video of the whole site'],
+  learned:['In B2B retail the numbers are the content. Price, minimums and stock need one fixed place.','Designing the whole journey, not single pages, shows where a buyer could get stuck.','Strict rules (one black action, square corners) make a big catalogue feel calm.']
 },
 
 'swaghq':{
@@ -132,9 +130,9 @@ window.CASES={
 
 'zimro':{
   client:'Zimro',kind:'Fashion shopping app',
-  meta:[['Project','Zimro, a fashion app for men, women and kids'],['Role','UI/UX designer'],['Platform','iOS and Android'],['Tools','Figma'],['Scope','Research, problem framing, sitemap, UI design, design system']],
+  meta:[['Project','Zimro, a fashion app for men, women and kids'],['Role','UI/UX designer'],['Platform','Mobile app'],['Tools','Figma'],['Scope','Research, problem framing, sitemap, UI design, design system']],
   hero:{visual:'mock',imgs:['zimro-hero.webp']},
-  stats:[['5','shopping problems tackled'],['3','audiences: men, women, kids'],['1','dark, high-contrast visual system']],
+  stats:[['32','screens, from sign up to delivery'],['5','shopping problems tackled'],['3','audiences: men, women, kids']],
   overview:'Shopping for clothes should be easy, fun and hassle-free. Zimro puts the latest trends for men, women and kids in one app, with fast discovery, clear product detail and a short path to checkout.',
   story:{
     Goal:['A seamless shopping experience with a wide range, personal recommendations and easy returns.'],
@@ -164,7 +162,7 @@ window.CASES={
   client:'Shoes Hub',kind:'Shoe shopping app',
   meta:[['Project','Shoes Hub, a shoe shopping app across brands'],['Role','UI/UX designer'],['Platform','Mobile app'],['Tools','Figma'],['Scope','Research, problem framing, sitemap, UI design, icon set']],
   hero:{visual:'phones',imgs:['shoes-mock.webp']},
-  stats:[['6','buying problems solved'],['20+','custom icons in the set'],['1','calm, trust-first visual system']],
+  stats:[['6','buying problems, each with a designed fix'],['20+','custom icons in the set'],['5','main sections in the sitemap']],
   overview:'Buying shoes online is hard when you cannot try them on or be sure they are genuine. Shoes Hub makes browsing, choosing and buying footwear from trusted brands feel simple and safe.',
   story:{
     Goal:['A modern shoe store app with convenient browsing, a wide choice, a clear order and return process, and real engagement.'],
@@ -201,7 +199,7 @@ window.CASES={
   client:'Gym Management',kind:'Gym management app',
   meta:[['Project','A gym management app for owners, trainers and members'],['Role','UI/UX designer'],['Platform','Mobile app'],['Tools','Figma, sketching'],['Scope','Research, wireframes, sitemap, UI design']],
   hero:{visual:'mock',imgs:['gym-mock-1.webp']},
-  stats:[['5','owner problems solved'],['3','roles: admin, trainer, member'],['1','dashboard for the whole gym']],
+  stats:[['5','owner problems, each with a designed fix'],['3','roles: admin, trainer, member'],['7','sitemap sections, from workouts to diet plans']],
   overview:'Running a gym by hand is overwhelming. This app brings memberships, classes, payments, workouts, diet plans and progress into one place, so owners spend less time on admin and members stay motivated.',
   story:{
     Goal:['Effortless gym management, a better member experience, simple payments, data-driven decisions and a stronger fitness community.'],

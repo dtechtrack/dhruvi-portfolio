@@ -235,3 +235,14 @@
   .cs__next i{width:52px;height:52px;position:static;transform:none;margin-top:20px}
 }
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+/* flow chain */
+.cs__flow{margin-top:64px;padding-top:28px;border-top:1px solid var(--line)}
+.cs__flow ol{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:14px 0;align-items:center}
+.cs__flow li{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--r-pill);font-size:15px;opacity:0;transform:translateY(10px);transition:opacity .5s var(--ease-out) calc(var(--i)*70ms),transform .5s var(--ease-out) calc(var(--i)*70ms),border-color var(--d-fast),background var(--d-fast)}
+.cs__flow li i{font:400 11px var(--font-mono);font-style:normal;color:var(--h,var(--accent-text))}
+.cs__flow li:not(:last-child)::after{content:"";width:28px;height:1px;background:var(--line-strong);margin-right:-44px;margin-left:16px}
+.cs__flow li:not(:last-child){margin-right:30px}
+.cs__flow li:first-child,.cs__flow li:last-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cs__flow li:first-child i,.cs__flow li:last-child i{color:rgba(255,255,255,.6)}
+.cs__flow li:hover{border-color:var(--ink)}
+.cs__flow.in li,.cs__flow.on li{opacity:1;transform:none}

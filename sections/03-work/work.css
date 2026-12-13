@@ -183,3 +183,11 @@
 .vis>.bimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease-out)}
 .vis>.bimg.ct{object-fit:contain;background:#fff;padding:6%}
 .card:hover .vis>.bimg{transform:scale(1.04)}
+/* client group: same clean 2 x 2 grid as product work */
+.grp[data-g="client"] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:640px){.grp[data-g="client"] .grid{grid-template-columns:minmax(0,1fr)}}
+.grp[data-g="client"] .card.feat{grid-column:auto;display:flex;flex-direction:column;gap:18px;align-items:stretch}
+.grp[data-g="client"] .card.feat .vis{aspect-ratio:4/3}
+.grp[data-g="client"] .card.feat .txt h4{font-size:var(--fs-h3)}
+.ofx{inset:7%;border-radius:12px}
+.card:hover .ofx{transform:translateY(-2%)}

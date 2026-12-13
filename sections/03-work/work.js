@@ -16,17 +16,17 @@
     }
     if(p.visual==='orbitfx'){
       const q=p.quote?`<figure class="qt"><blockquote>“${esc(p.quote.text)}”</blockquote><figcaption>${esc(p.quote.by)}</figcaption></figure>`:'';
-      return `<div class="ofx"><canvas aria-label="Orbitmode wordmark in star particles with an orbiting planet"></canvas></div>${q}`;
+      return `<div class="ofx"><canvas aria-label="Orbitmode wordmark in star particles with an orbiting planet"></canvas></div>`;
     }
     if(p.visual==='mock')return `<img class="mock" src="${A+p.imgs[0]}" alt="" loading="lazy">`;
     if(p.visual==='full')return `<img class="full" src="${A+p.imgs[0]}" alt="" loading="lazy">`;
     if(p.visual==='compare'){
       const [ref,ai,pack]=p.imgs;
-      return `<div class="cmp"><figure class="cmp__f a"><img src="${A+ref}" alt="" loading="lazy"><figcaption>Client photo</figcaption></figure><figure class="cmp__f b"><img src="${A+ai}" alt="" loading="lazy"><figcaption>AI render</figcaption></figure><span class="cmp__eq">Same pack, no shoot</span>${pack?`<img class="cmp__pack" src="${A+pack}" alt="" loading="lazy">`:''}</div>`;
+      return `<div class="cmp"><figure class="cmp__f a"><img src="${A+ref}" alt="" loading="lazy"><figcaption>Client photo</figcaption></figure><figure class="cmp__f b"><img src="${A+ai}" alt="" loading="lazy"><figcaption>AI render</figcaption></figure>${pack?`<img class="cmp__pack" src="${A+pack}" alt="" loading="lazy">`:''}</div>`;
     }
     if(p.visual==='reels'){
-      const side=(p.imgs||[]).map((im,i)=>`<img class="rl__side s${i+1}" src="${A+im}" alt="" loading="lazy">`).join('');
-      return `<div class="rl">${side}${p.reels.map((r,i)=>`<div class="rl__ph r${i+1}"><img src="${A+r.poster}" alt="" loading="lazy"><video src="${A+r.video}" muted loop playsinline preload="none"></video></div>`).join('')}</div><span class="play">Social reels</span>`;
+      const side=(p.imgs||[]).slice(0,1).map((im,i)=>`<img class="rl__side s${i+1}" src="${A+im}" alt="" loading="lazy">`).join('');
+      return `<div class="rl">${side}${p.reels.map((r,i)=>`<div class="rl__ph r${i+1}"><img src="${A+r.poster}" alt="" loading="lazy"><video src="${A+r.video}" muted loop playsinline preload="none"></video></div>`).join('')}</div>`;
     }
     if(p.visual==='orbit')return `<div class="ob"><div class="br__bar"><i></i><i></i><i></i><span>orbitmodemedia.com</span></div><div class="ob__rings">${[['0%','38s'],['14%','26s'],['28%','18s']].map(r=>`<span style="--i:${r[0]};--s:${r[1]}"></span>`).join('')}</div><div class="ob__copy"><b style="width:90%"></b><b class="g"></b><b class="s"></b><b class="s" style="width:60%"></b><em></em></div></div>`;
     if(p.visual==='video')return `<div class="br"><div class="br__bar"><i></i><i></i><i></i><span>corporategear.com</span></div><img src="${A+p.poster}" alt="" loading="lazy"><video src="${A+p.video}" muted loop playsinline preload="none"></video></div><span class="play">Walkthrough</span>`;
@@ -48,7 +48,7 @@
         const todo=/TODO/.test(p.line);
         const line=p.line.replace(/\s*TODO:.*$/,'');
         return `<a class="card ${p.feature?'feat':''} ${badge?'badge':''}"${p.hue?` style="--h:${p.hue};--t:${p.tint}"`:''} href="${(window.CASES&&CASES[p.slug])?(window.ASSET_BASE??'../../')+'case.html?p='+esc(p.slug):'#'+esc(p.slug)}" data-v="${p.visual}" aria-label="${esc(p.title)}">
-          <div class="vis">${g.id==='client'?'<span class="nda">Client work · details limited</span>':''}${visual(p)}</div>
+          <div class="vis">${visual(p)}</div>
           <div class="txt">
             <span class="label">${num} · ${esc(g.name.split(' ')[0])}${p.year?' · '+p.year:''}</span>
             <h4>${esc(p.title)}</h4>
