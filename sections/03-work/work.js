@@ -55,7 +55,7 @@
             <p>${esc(line)}</p>
             ${p.role?`<span class="role">${esc(p.role)}</span>`:''}
             ${p.tags?`<div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}
-            ${todo?'<span class="todo">Details to add</span>':badge?`<span class="role">${esc(p.meta||'')}</span>`:`<span class="acts"><span class="open"><i>→</i>Open case study</span>${p.site?`<span class="site" role="link" tabindex="0" data-href="${esc(p.site)}">Visit live site ↗</span>`:''}</span>`}
+            ${todo?'<span class="todo">Details to add</span>':badge?`<span class="role">${esc(p.meta||'')}</span>`:`<span class="acts">${(window.CASES&&CASES[p.slug]&&CASES[p.slug].locked)?'<span class="open lock"><i>→</i>Protected case study</span>':'<span class="open"><i>→</i>Open case study</span>'}${p.site?`<span class="site" role="link" tabindex="0" data-href="${esc(p.site)}">Visit live site ↗</span>`:''}</span>`}
           </div></a>`}).join('')}</div></div>`}).join('');
 
   /* filter */

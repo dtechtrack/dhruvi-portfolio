@@ -1,5 +1,8 @@
 /* Case study renderer. Reads ?p=<slug>, merges PROJECTS (card) with CASES (story). */
-(()=>{
+/* always open a case study at the very top, with no smooth scroll from where the last page was */
+const toTop=()=>{const h=document.documentElement,b=h.style.scrollBehavior;h.style.scrollBehavior='auto';window.scrollTo(0,0);h.style.scrollBehavior=b};
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const runCase=()=>{
   const A=(window.ASSET_BASE??'../../')+'assets/work/';
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const slug=new URLSearchParams(location.search).get('p')||'orbitmode-media';
@@ -9,6 +12,7 @@
   const idx=PROJECTS.indexOf(P), num='N°'+String(idx+1).padStart(2,'0');
   document.title=P.title+' · Case study · Dhruvi Topiya';
   const root=document.getElementById('cs');
+  if(C.locked&&!C.__open){lockGate(P,G,C,root,runCase);return}
   root.style.setProperty('--h',P.hue||`var(--hue-${G.hue})`);root.style.setProperty('--t',P.tint||`var(--tint-${G.hue})`);
   let sec=0;const L=t=>`<span class="label cs__lab"><i>${String.fromCharCode(65+sec++)}</i>${t}</span>`;
   const hex=h=>{const n=parseInt(h.slice(1),16);const r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150};
@@ -104,6 +108,7 @@
     out.push(`<a class="cs__next" href="case.html?p=${nx.slug}" style="--h:${nx.hue||`var(--hue-${g2.hue})`};--t:${nx.tint||`var(--tint-${g2.hue})`}"><div class="wrap"><span class="label">Next case study</span><b>${esc(nx.title)}</b><p>${esc(nx.line)}</p><i>→</i></div></a>`);}
 
   root.innerHTML=out.join('');
+  if(C.__urls)root.querySelectorAll('[src*="__enc/"],[poster*="__enc/"],[href*="__enc/"]').forEach(el=>['src','poster','href'].forEach(k=>{const v=el.getAttribute(k);if(v&&v.includes('__enc/')){const id=v.split('__enc/')[1];if(C.__urls[id])el.setAttribute(k,C.__urls[id])}}));
 
   /* behaviour */
   const jy=root.querySelector('#jy');
@@ -135,4 +140,50 @@
     list2.querySelectorAll('li').forEach(li=>li.classList.toggle('now',li.getBoundingClientRect().top<v))};addEventListener('scroll',f,{passive:true});f();}
   const vids=[...root.querySelectorAll('.cs__visual video')];
   if(vids.length){const c=root.querySelector('.cs__visual');c.addEventListener('mouseenter',()=>vids.forEach(v=>v.play().then(()=>c.classList.add('playing')).catch(()=>{})));c.addEventListener('mouseleave',()=>{vids.forEach(v=>v.pause());c.classList.remove('playing')});}
-})();
+};
+runCase();toTop();addEventListener('load',toTop);
+
+/* Password gate for protected case studies. The case is AES-GCM encrypted with a key derived from the code (PBKDF2, SHA-256). */
+function lockGate(P,G,C,root,again){
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const BASE=window.ASSET_BASE??'../../';
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const open=async code=>{
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(C.kdf.salt),iterations:C.kdf.iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const dec=async u8=>new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8.slice(0,12)},key,u8.slice(12)));
+    const D=JSON.parse(new TextDecoder().decode(await dec(b64(C.data))));
+    D.__urls={};
+    await Promise.all(Object.entries(D.__files||{}).map(async([id,f])=>{const r=await fetch(BASE+f.file);const raw=f.enc==='b64'?b64((await r.text()).trim()):new Uint8Array(await r.arrayBuffer());const u=await dec(raw);D.__urls[id]=URL.createObjectURL(new Blob([u],{type:f.type}))}));
+    D.__open=true;return D;
+  };
+  root.innerHTML=`<section class="lk wrap">
+    <a class="cs__back" href="index.html#work"><span>←</span> All work</a>
+    <div class="lk__box">
+      <span class="lk__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span>
+      <span class="label">${esc(G.name)} · Protected case study</span>
+      <h1>${esc(P.title)}</h1>
+      <p class="lk__line">${esc(P.line)} Enter the 6-digit code to view this case study.</p>
+      <form class="lk__form" autocomplete="off">
+        <div class="lk__digits">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" pattern="[0-9]" maxlength="1" aria-label="Digit ${i+1}">`).join('')}</div>
+        <button class="lk__go" type="submit">Unlock case study</button>
+        <p class="lk__msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>`;
+  const ins=[...root.querySelectorAll('.lk__digits input')],form=root.querySelector('.lk__form'),msg=root.querySelector('.lk__msg'),btn=root.querySelector('.lk__go');
+  ins.forEach((el,i)=>{
+    el.addEventListener('input',()=>{el.value=el.value.replace(/\D/g,'').slice(-1);if(el.value&&ins[i+1])ins[i+1].focus();if(ins.every(x=>x.value))form.requestSubmit()});
+    el.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!el.value&&ins[i-1]){ins[i-1].focus();ins[i-1].value=''}});
+    el.addEventListener('paste',e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,6);if(!d)return;e.preventDefault();d.split('').forEach((c,j)=>{if(ins[j])ins[j].value=c});(ins[d.length]||ins[5]).focus();if(d.length===6)form.requestSubmit()});
+  });
+  const go=async code=>{btn.disabled=true;msg.className='lk__msg';msg.textContent='Checking…';
+    try{const D=await open(code);CASES[P.slug]=D;again();toTop()}
+    catch(e){msg.className='lk__msg err';msg.textContent='That code is not right. Try again.';root.querySelector('.lk__box').classList.remove('shake');void root.offsetWidth;root.querySelector('.lk__box').classList.add('shake');ins.forEach(x=>x.value='');ins[0].focus();}
+    btn.disabled=false};
+  form.addEventListener('submit',e=>{e.preventDefault();const code=ins.map(x=>x.value).join('');if(code.length<6){msg.className='lk__msg err';msg.textContent='Enter all 6 digits.';return}go(code)});
+  ins[0].focus();
+  /* never keep it unlocked: a page restored from the back/forward cache reloads into the gate */
+  addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  addEventListener('pagehide',()=>{root.innerHTML=''});
+}
